@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes" />
+<title>Hero Love ❤️</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: linear-gradient(145deg, #0a0a0f 0%, #12121a 100%);
+    color: #fff;
+    font-family: 'Segoe UI', 'Tahoma', system-ui, -apple-system, 'Cairo', sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #1e1e2a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #ff2e7a;
+    border-radius: 10px;
+  }
+
+  /* زر الموسيقى متجاوب */
+  .music-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    right: auto;
+    background: rgba(255, 46, 122, 0.95);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 8px 16px;
+    border-radius: 40px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255,46,122,0.4);
+    color: white;
+    font-family: inherit;
+  }
+  .music-btn:hover {
+    transform: scale(1.02);
+    background: #ff1468;
+  }
+
+  /* Hero section */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 1.5rem;
+  }
+  .container {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+  }
+  .image-box {
+    position: relative;
+    display: inline-block;
+    transform-style: preserve-3d;
+    animation: softFloat 5s ease-in-out infinite;
+    margin: 0 auto;
+  }
+  @keyframes softFloat {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  .image-box img {
+    width: min(280px, 70vw);
+    height: min(280px, 70vw);
+    object-fit: cover;
+    border-radius: 30px;
+    border: 3px solid #ff2e7a;
+    box-shadow: 0 15px 25px rgba(0,0,0,0.4), 0 0 0 2px rgba(255,46,122,0.3);
+    transition: 0.3s;
+  }
+  
+  /* قلوب جانبية متجاوبة */
+  .heart {
+    position: absolute;
+    top: -30px;
+    width: 50px;
+    height: 50px;
+    background: #ff2e7a;
+    transform: rotate(-45deg);
+    box-shadow: 0 0 15px #ff2e7a;
+    animation: pulseHeart 1.8s infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+  }
+  .heart::before, .heart::after {
+    content: "";
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: #ff2e7a;
+    border-radius: 50%;
+  }
+  .heart::before { top: -25px; left: 0; }
+  .heart::after { left: 25px; top: 0; }
+  .heart span {
+    position: relative;
+    transform: rotate(45deg);
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    z-index: 2;
+  }
+  .heart.left {
+    left: -25px;
+  }
+  .heart.right {
+    right: -25px;
+  }
+  
+  @keyframes pulseHeart {
+    0%,100% { transform: rotate(-45deg) scale(1); opacity: 1; }
+    50% { transform: rotate(-45deg) scale(1.1); opacity: 0.9; }
+  }
+
+  /* تحسين للشاشات الصغيرة جدًا */
+  @media (max-width: 550px) {
+    .heart {
+      width: 40px;
+      height: 40px;
+      top: -20px;
+    }
+    .heart::before, .heart::after {
+      width: 40px;
+      height: 40px;
+    }
+    .heart::before { top: -20px; }
+    .heart::after { left: 20px; }
+    .heart span {
+      font-size: 16px;
+    }
+    .heart.left {
+      left: -15px;
+    }
+    .heart.right {
+      right: -15px;
+    }
+    .image-box img {
+      width: min(220px, 65vw);
+      height: min(220px, 65vw);
+    }
+    h1 {
+      font-size: 1.6rem;
+      margin-top: 20px;
+    }
+    .hero p {
+      font-size: 1rem;
+    }
+  }
+
+  h1 {
+    margin-top: 20px;
+    font-size: 1.8rem;
+    background: linear-gradient(135deg, #ff7eb3, #ff2e7a);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  .hero p {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-top: 5px;
+  }
+  .glow {
+    position: absolute;
+    width: 80vw;
+    height: 80vw;
+    max-width: 450px;
+    max-height: 450px;
+    background: radial-gradient(circle, #ff2e7a, transparent 70%);
+    filter: blur(60px);
+    opacity: 0.25;
+    z-index: 0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* القلوب العائمة */
+  .hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .heart-float {
+    position: absolute;
+    bottom: -50px;
+    width: 18px;
+    height: 18px;
+    background: #ff5c9e;
+    transform: rotate(-45deg);
+    animation: floatUp linear infinite;
+    opacity: 0.6;
+  }
+  .heart-float::before, .heart-float::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #ff5c9e;
+    border-radius: 50%;
+  }
+  .heart-float::before { top: -9px; left: 0; }
+  .heart-float::after { left: 9px; top: 0; }
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(-45deg); opacity: 0.7; }
+    100% { transform: translateY(-110vh) rotate(-45deg); opacity: 0; }
+  }
+
+  /* رسالة الحب */
+  .love-message {
+    padding: 50px 16px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 3;
+  }
+  .love-message .box {
+    background: rgba(20, 20, 32, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,46,122,0.4);
+    border-radius: 32px;
+    padding: 30px 20px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    transition: 0.6s ease;
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  .love-message h2 {
+    color: #ff6fa3;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    border-right: 2px solid #ff2e7a;
+    padding-right: 12px;
+    display: inline-block;
+  }
+  .love-message p {
+    line-height: 1.8;
+    font-size: 0.95rem;
+    color: #f0f0f5;
+  }
+
+  /* الصناديق التفاعلية - متجاوبة */
+  .love-box, .eye-box, .love-click-box {
+    width: 90%;
+    max-width: 300px;
+    margin: 25px auto;
+    padding: 14px 12px;
+    background: rgba(255, 46, 122, 0.1);
+    backdrop-filter: blur(4px);
+    border: 1px solid #ff2e7a;
+    border-radius: 50px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 12px rgba(255,46,122,0.15);
+  }
+  .love-box:active, .eye-box:active, .love-click-box:active {
+    transform: scale(0.98);
+  }
+  .love-text, .eye-text, .love-click-text {
+    color: #ff99c2;
+    font-size: 16px;
+    font-weight: bold;
+  }
+  .love-reveal, .eye-reveal, .love-click-reveal {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: 0.4s ease;
+    margin-top: 5px;
+  }
+  .love-box.active .love-reveal,
+  .eye-box.active .eye-reveal,
+  .love-click-box.active .love-click-reveal {
+    max-height: 300px;
+    opacity: 1;
+    margin-top: 15px;
+  }
+  .love-reveal h2 {
+    color: #ff6f9e;
+    font-size: 1.2rem;
+  }
+  .love-reveal p, .love-click-reveal p {
+    color: #ddd;
+    font-size: 0.85rem;
+    padding: 8px;
+  }
+  .eye-reveal img {
+    width: 80%;
+    max-width: 160px;
+    border-radius: 20px;
+    border: 2px solid #ff2e7a;
+    margin-top: 10px;
+  }
+  .eye-reveal h3 {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #ffb7d0;
+  }
+
+  /* معرض الصور - شبكة متجاوبة */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 0 16px;
+  }
+  .gallery img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 22px;
+    border: 2px solid #ff2e7a;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    transition: 0.3s;
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+    animation: fadeUp 0.5s forwards;
+  }
+  .gallery img:nth-child(1) { animation-delay: 0.1s; }
+  .gallery img:nth-child(2) { animation-delay: 0.2s; }
+  .gallery img:nth-child(3) { animation-delay: 0.3s; }
+  .gallery img:nth-child(4) { animation-delay: 0.4s; }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .gallery img:active {
+    transform: scale(0.98);
+  }
+
+  /* زر السكرول */
+  .scroll-top {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: #ff2e7a;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s;
+    box-shadow: 0 4px 12px #ff2e7a;
+    z-index: 99;
+    border: none;
+    color: white;
+    font-size: 22px;
+  }
+  .scroll-top.visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  footer {
+    text-align: center;
+    padding: 25px 10px;
+    font-size: 12px;
+    opacity: 0.6;
+  }
+
+  center {
+    color: #ffa5c2;
+    font-weight: 500;
+    margin: 15px 0 0;
+    font-size: 0.9rem;
+    padding: 0 10px;
+  }
+  
+  /* تحسين النصوص الصغيرة */
+  @media (max-width: 480px) {
+    .love-message .box {
+      padding: 24px 16px;
+    }
+    .love-message h2 {
+      font-size: 1.3rem;
+    }
+    .love-message p {
+      font-size: 0.85rem;
+    }
+    .love-box, .eye-box, .love-click-box {
+      padding: 12px 10px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<audio id="bg-music" loop preload="auto">
+  <source src="rohy.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicToggleBtn">🎵 تشغيل الموسيقى</button>
+
+<section class="hero">
+  <div class="glow"></div>
+  <div class="container">
+    <div class="image-box">
+      <div class="heart left"><span>M</span></div>
+      <div class="heart right"><span>Y</span></div>
+      <img src="ysm.jpg" alt="حبيبتي" onerror="this.src='https://placehold.co/400x400/ff2e7a/white?text=💖'">
+    </div>
+    <h1>إلى حبيبتي ❤️</h1>
+    <p>أنتِ أجمل حاجة في حياتي 💕</p>
+  </div>
+  <div class="hearts" id="heartsContainer"></div>
+</section>
+
+<!-- 💖 Love Click Box (نفس النص الأصلي) -->
+<div class="love-click-box" id="loveClickBox">
+  <p class="love-click-text">💖 اضغط هنا</p>
+  <div class="love-click-reveal">
+    <h2>بحبك ❤️</h2>
+    <p>مش مجرد كلمة… دي إحساس طول الوقت بيكبر جوايا ليكي 🥺</p>
+  </div>
+</div>
+
+<section class="love-message">
+  <div class="box" id="loveMsgBox">
+    <h2>رسالة ليكي ❤️</h2>
+    <p>
+      من أول يوم شوفتك فيه وأنا حسيت إن في حاجة مختلفة...
+      حاجة حلوة دخلت حياتي وغيرت كل حاجة جوايا 💖<br><br>
+      يمكن مبعرفش أقول الكلام دا دايمًا،
+      بس وجودك في حياتي هو أجمل حاجة حصلتلي 🥺<br><br>
+      بحب ضحكتك، طريقتك، كلامك...
+      بحب كل تفصيلة فيكي ❤️<br><br>
+      وبتمنى نفضل سوا دايمًا،
+      مهما حصل... أنا معاكي 🤍
+    </p>
+  </div>
+</section>
+
+<center>عارفه بقالنا كام يوم مع بعض لحد الوقتي</center>
+<div class="love-box" id="daysLoveBox">
+  <p class="love-text">❤️ اضغط هنا</p>
+  <div class="love-reveal">
+    <h2>❤️ 2532 يوم سوا ❤️</h2>
+    <p>
+      ربنا يديمك ليا العمر كله 🤍<br>
+      ويخليكي ليا وما يحرمنيش منك أبدًا 🥺
+    </p>
+  </div>
+</div>
+
+<center>عارفه اجمل حاجه بشوفها في حياتي هيا اي</center>
+<div class="eye-box" id="eyeBox">
+  <p class="eye-text">👁️ اضغط هنا</p>
+  <div class="eye-reveal">
+    <img src="eye.jpg" alt="eye" onerror="this.src='https://placehold.co/300x300/ff2e7a/white?text=🌟'">
+    <h3>أجمل حاجة بشوفها في حياتي  ❤️</h3>
+  </div>
+</div>
+
+<div class="gallery">
+  <img src="ysm.jpg" alt="" onerror="this.src='https://placehold.co/300x300/ff88b4/white?text=💕'">
+  <img src="yaso.jpg" alt="" onerror="this.src='https://placehold.co/300x300/ff88b4/white?text=🌸'">
+  <img src="ssy.jpg" alt="" onerror="this.src='https://placehold.co/300x300/ff88b4/white?text=🌹'">
+  <img src="so.jpg" alt="" onerror="this.src='https://placehold.co/300x300/ff88b4/white?text=✨'">
+</div>
+
+<footer>💖 بحبك للأبد 💖</footer>
+
+<button class="scroll-top" id="scrollTopBtn">↑</button>
+
+<script>
+  // الموسيقى
+  const music = document.getElementById('bg-music');
+  const musicBtn = document.getElementById('musicToggleBtn');
+  let isMusicPlaying = false;
+  
+  function initMusic() {
+    music.volume = 0.5;
+    music.loop = true;
+    music.load();
+  }
+  
+  function toggleMusic() {
+    if (!isMusicPlaying) {
+      music.play().then(() => {
+        isMusicPlaying = true;
+        musicBtn.innerHTML = "🔇 إيقاف الموسيقى";
+      }).catch(err => {
+        alert("🔊 اضغط مرة أخرى لتشغيل الموسيقى");
+      });
+    } else {
+      music.pause();
+      isMusicPlaying = false;
+      musicBtn.innerHTML = "🎵 تشغيل الموسيقى";
+    }
+  }
+  
+  musicBtn.addEventListener('click', toggleMusic);
+  initMusic();
+  
+  // تشغيل تلقائي عند أول تفاعل (للهواتف)
+  const enableAudio = () => {
+    if (!isMusicPlaying) {
+      music.play().then(() => {
+        isMusicPlaying = true;
+        musicBtn.innerHTML = "🔇 إيقاف الموسيقى";
+      }).catch(e => {});
+    }
+    document.removeEventListener('click', enableAudio);
+    document.removeEventListener('touchstart', enableAudio);
+  };
+  document.addEventListener('click', enableAudio);
+  document.addEventListener('touchstart', enableAudio);
+  
+  // القلوب العائمة
+  const heartsContainer = document.getElementById('heartsContainer');
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart-float');
+    const size = 12 + Math.random() * 18;
+    heart.style.width = `${size}px`;
+    heart.style.height = `${size}px`;
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.animationDuration = 3 + Math.random() * 5 + 's';
+    heart.style.opacity = 0.3 + Math.random() * 0.6;
+    heartsContainer.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }
+  setInterval(() => { if (document.hasFocus()) createHeart(); }, 350);
+  
+  // تفعيل النقر على الصناديق
+  function toggleLove(el) { el.classList.toggle("active"); }
+  function toggleEye(el) { el.classList.toggle("active"); }
+  function toggleLoveClick(el) { el.classList.toggle("active"); }
+  
+  const loveBox = document.getElementById('daysLoveBox');
+  const eyeBox = document.getElementById('eyeBox');
+  const clickBox = document.getElementById('loveClickBox');
+  
+  if (loveBox) loveBox.addEventListener('click', (e) => { e.stopPropagation(); toggleLove(loveBox); });
+  if (eyeBox) eyeBox.addEventListener('click', (e) => { e.stopPropagation(); toggleEye(eyeBox); });
+  if (clickBox) clickBox.addEventListener('click', (e) => { e.stopPropagation(); toggleLoveClick(clickBox); });
+  
+  // ظهور رسالة الحب عند التمرير (للهواتف أيضًا)
+  const msgBox = document.querySelector('.love-message .box');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2, rootMargin: "0px 0px -50px 0px" });
+  if (msgBox) observer.observe(msgBox);
+  else if(msgBox) { msgBox.style.opacity = '1'; msgBox.style.transform = 'translateY(0)'; }
+  
+  // زر العودة للأعلى
+  const scrollBtn = document.getElementById('scrollTopBtn');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) scrollBtn.classList.add('visible');
+    else scrollBtn.classList.remove('visible');
+  });
+  scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  
+  // معالجة الصور المفقودة
+  const images = document.querySelectorAll('img');
+  images.forEach(img => {
+    img.addEventListener('error', function() {
+      if (!this.dataset.fallback) {
+        this.dataset.fallback = 'true';
+        this.src = 'https://placehold.co/400x400/ff2e7a/white?text=💖';
+      }
+    });
+  });
+  
+  // ضبط موضع القلوب الجانبية ديناميكيًا
+  function adjustSideHearts() {
+    const leftHeart = document.querySelector('.heart.left');
+    const rightHeart = document.querySelector('.heart.right');
+    if (window.innerWidth < 550) {
+      if (leftHeart) leftHeart.style.left = '-12px';
+      if (rightHeart) rightHeart.style.right = '-12px';
+    } else {
+      if (leftHeart) leftHeart.style.left = '-25px';
+      if (rightHeart) rightHeart.style.right = '-25px';
+    }
+  }
+  window.addEventListener('resize', adjustSideHearts);
+  adjustSideHearts();
+  
+  console.log("%c❤️ الصفحة متوافقة مع الهواتف وجميع النصوص كما هي ❤️", "color: #ff2e7a; font-size: 14px;");
+</script>
+</body>
+</html>
